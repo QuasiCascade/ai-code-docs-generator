@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Documentation Generator - Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .slide { min-height: 100vh; }
+        .slide-content { max-width: 1200px; margin: 0 auto; }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <div class="slides">
+        <!-- Slide 1: Title -->
+        <div class="slide flex items-center justify-center bg-gradient-to-br from-blue-600 to-purple-700">
+            <div class="slide-content text-center px-8">
+                <div class="w-24 h-24 bg-white rounded-2xl flex items-center justify-center mx-auto mb-8">
+                    <i data-lucide="code" class="w-12 h-12 text-blue-600"></i>
+                </div>
+                <h1 class="text-6xl font-bold mb-6">AI Code Documentation Generator</h1>
+                <p class="text-2xl mb-8 opacity-90">Mempercepat Pengembangan dengan Bantuan AI</p>
+                <div class="text-lg opacity-75">
+                    <p>Bintang Rahmadi</p>
+                    <p>Praktikum Kodingan 2024</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Problem -->
+        <div class="slide flex items-center justify-center bg-gray-800">
+            <div class="slide-content px-8">
+                <h2 class="text-5xl font-bold mb-12 text-center">Masalah yang Dihadapi</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-red-900/30 p-8 rounded-xl border border-red-500/30">
+                        <i data-lucide="clock" class="w-12 h-12 text-red-400 mb-4"></i>
+                        <h3 class="text-2xl font-semibold mb-4">Dokumentasi Manual Lambat</h3>
+                        <p class="text-lg opacity-80">Developer menghabiskan 30-40% waktu untuk menulis dokumentasi</p>
+                    </div>
+                    <div class="bg-red-900/30 p-8 rounded-xl border border-red-500/30">
+                        <i data-lucide="alert-triangle" class="w-12 h-12 text-red-400 mb-4"></i>
+                        <h3 class="text-2xl font-semibold mb-4">Dokumentasi Tidak Konsisten</h3>
+                        <p class="text-lg opacity-80">Kualitas dan format dokumentasi bervariasi antar developer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Solution -->
+        <div class="slide flex items-center justify-center bg-gradient-to-br from-green-600 to-blue-600">
+            <div class="slide-content px-8 text-center">
+                <h2 class="text-5xl font-bold mb-12">Solusi: AI-Powered Documentation</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur">
+                        <i data-lucide="zap" class="w-12 h-12 text-yellow-400 mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Otomatis</h3>
+                        <p>Generate dokumentasi dalam hitungan detik</p>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur">
+                        <i data-lucide="target" class="w-12 h-12 text-green-400 mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Konsisten</h3>
+                        <p>Format dan kualitas yang seragam</p>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur">
+                        <i data-lucide="languages" class="w-12 h-12 text-blue-400 mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Multi-Language</h3>
+                        <p>Support berbagai bahasa pemrograman</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Features -->
+        <div class="slide flex items-center justify-center bg-gray-800">
+            <div class="slide-content px-8">
+                <h2 class="text-5xl font-bold mb-12 text-center">Fitur Utama</h2>
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-6 bg-gray-700/50 p-6 rounded-xl">
+                        <i data-lucide="code-2" class="w-12 h-12 text-blue-400"></i>
+                        <div>
+                            <h3 class="text-2xl font-semibold">Code Analysis</h3>
+                            <p class="text-lg opacity-80">Deteksi otomatis functions, classes, variables, dan imports</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-6 bg-gray-700/50 p-6 rounded-xl">
+                        <i data-lucide="file-text" class="w-12 h-12 text-green-400"></i>
+                        <div>
+                            <h3 class="text-2xl font-semibold">Smart Documentation</h3>
+                            <p class="text-lg opacity-80">Generate dokumentasi lengkap dengan contoh penggunaan</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-6 bg-gray-700/50 p-6 rounded-xl">
+                        <i data-lucide="download" class="w-12 h-12 text-purple-400"></i>
+                        <div>
+                            <h3 class="text-2xl font-semibold">Export Options</h3>
+                            <p class="text-lg opacity-80">Copy ke clipboard atau download sebagai Markdown</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Technology Stack -->
+        <div class="slide flex items-center justify-center bg-gradient-to-br from-purple-600 to-pink-600">
+            <div class="slide-content px-8 text-center">
+                <h2 class="text-5xl font-bold mb-12">Technology Stack</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur">
+                        <div class="text-4xl mb-4">🌐</div>
+                        <h3 class="text-xl font-semibold">HTML5</h3>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur">
+                        <div class="text-4xl mb-4">⚡</div>
+                        <h3 class="text-xl font-semibold">JavaScript</h3>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur">
+                        <div class="text-4xl mb-4">🎨</div>
+                        <h3 class="text-xl font-semibold">TailwindCSS</h3>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur">
+                        <div class="text-4xl mb-4">🚀</div>
+                        <h3 class="text-xl font-semibold">Netlify</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Demo -->
+        <div class="slide flex items-center justify-center bg-gray-800">
+            <div class="slide-content px-8 text-center">
+                <h2 class="text-5xl font-bold mb-12">Live Demo</h2>
+                <div class="bg-gray-900 p-8 rounded-xl border border-gray-600">
+                    <p class="text-2xl mb-8">🎯 Demonstrasi Aplikasi</p>
+                    <div class="space-y-4 text-left max-w-2xl mx-auto">
+                        <p>1. Input kode JavaScript/Python/Java</p>
+                        <p>2. Klik "Generate Docs"</p>
+                        <p>3. Lihat dokumentasi yang dihasilkan</p>
+                        <p>4. Export atau copy hasil</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Benefits -->
+        <div class="slide flex items-center justify-center bg-gradient-to-br from-green-600 to-teal-600">
+            <div class="slide-content px-8">
+                <h2 class="text-5xl font-bold mb-12 text-center">Manfaat AI dalam Development</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-3xl font-semibold mb-6">Efisiensi</h3>
+                        <ul class="space-y-3 text-lg">
+                            <li>✅ Hemat waktu 80% untuk dokumentasi</li>
+                            <li>✅ Fokus pada logic bisnis</li>
+                            <li>✅ Iterasi development lebih cepat</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-semibold mb-6">Kualitas</h3>
+                        <ul class="space-y-3 text-lg">
+                            <li>✅ Dokumentasi yang konsisten</li>
+                            <li>✅ Best practices otomatis</li>
+                            <li>✅ Mengurangi human error</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Conclusion -->
+        <div class="slide flex items-center justify-center bg-gradient-to-br from-blue-600 to-purple-700">
+            <div class="slide-content px-8 text-center">
+                <h2 class="text-5xl font-bold mb-8">Kesimpulan</h2>
+                <div class="text-2xl space-y-6 max-w-4xl mx-auto">
+                    <p>🤖 AI dapat <strong>mempercepat</strong> proses development</p>
+                    <p>📈 <strong>Meningkatkan</strong> kualitas dan konsistensi kode</p>
+                    <p>📚 <strong>Mendokumentasikan</strong> proses secara otomatis</p>
+                </div>
+                <div class="mt-12 p-6 bg-white/10 rounded-xl backdrop-blur">
+                    <p class="text-xl">Repository: <span class="text-blue-300">github.com/username/ai-code-docs-generator</span></p>
+                    <p class="text-xl">Demo: <span class="text-green-300">ai-code-docs-generator.netlify.app</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        // Simple slide navigation
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.style.display = 'none');
+            slides[n].style.display = 'flex';
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            } else if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+        
+        showSlide(0);
+    </script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+// Initialize Lucide icons
+lucide.createIcons();
+
+// Theme management
+const themeToggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+
+// Check for saved theme preference or default to light mode
+const currentTheme = localStorage.getItem('theme') || 'light';
+html.classList.toggle('dark', currentTheme === 'dark');
+
+themeToggle.addEventListener('click', () => {
+    const isDark = html.classList.contains('dark');
+    html.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    
+    // Update icon
+    const icon = themeToggle.querySelector('i');
+    icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+    lucide.createIcons();
+});
+
+// DOM elements
+const codeInput = document.getElementById('codeInput');
+const charCount = document.getElementById('charCount');
+const generateDocs = document.getElementById('generateDocs');
+const docsOutput = document.getElementById('docsOutput');
+const loadingState = document.getElementById('loadingState');
+const copyDocs = document.getElementById('copyDocs');
+const downloadDocs = document.getElementById('downloadDocs');
+const clearCode = document.getElementById('clearCode');
+const languageSelect = document.getElementById('languageSelect');
+
+// Character counter
+codeInput.addEventListener('input', () => {
+    charCount.textContent = codeInput.value.length;
+    generateDocs.disabled = codeInput.value.trim().length === 0;
+});
+
+// Clear code
+clearCode.addEventListener('click', () => {
+    codeInput.value = '';
+    charCount.textContent = '0';
+    generateDocs.disabled = true;
+    docsOutput.innerHTML = `
+        <div class="flex items-center justify-center h-full text-gray-500 dark:text-gray-400">
+            <div class="text-center">
+                <i data-lucide="file-text" class="w-12 h-12 mx-auto mb-4 opacity-50"></i>
+                <p>Generated documentation will appear here</p>
+                <p class="text-xs mt-2">Paste your code and click "Generate Docs" to start</p>
+            </div>
+        </div>
+    `;
+    copyDocs.disabled = true;
+    downloadDocs.disabled = true;
+    lucide.createIcons();
+});
+
+// AI-style code analysis functions
+function analyzeCodeStructure(code, language) {
+    const analysis = {
+        functions: [],
+        classes: [],
+        variables: [],
+        imports: [],
+        complexity: 'Low',
+        lineCount: code.split('\n').length
+    };
+
+    // Simple pattern matching for different languages
+    const patterns = {
+        javascript: {
+            functions: /function\s+(\w+)\s*\([^)]*\)|const\s+(\w+)\s*=\s*\([^)]*\)\s*=>/g,
+            classes: /class\s+(\w+)/g,
+            variables: /(?:let|const|var)\s+(\w+)/g,
+            imports: /import\s+.*?from\s+['"]([^'"]+)['"]/g
+        },
+        python: {
+            functions: /def\s+(\w+)\s*\(/g,
+            classes: /class\s+(\w+)/g,
+            variables: /(\w+)\s*=/g,
+            imports: /(?:import\s+(\w+)|from\s+(\w+)\s+import)/g
+        },
+        java: {
+            functions: /(?:public|private|protected)?\s*(?:static)?\s*\w+\s+(\w+)\s*\(/g,
+            classes: /(?:public\s+)?class\s+(\w+)/g,
+            variables: /(?:public|private|protected)?\s*(?:static)?\s*\w+\s+(\w+)\s*[=;]/g,
+            imports: /import\s+([^;]+);/g
+        }
+    };
+
+    const langPatterns = patterns[language] || patterns.javascript;
+
+    // Extract functions
+    let match;
+    while ((match = langPatterns.functions.exec(code)) !== null) {
+        analysis.functions.push(match[1] || match[2]);
+    }
+
+    // Extract classes
+    while ((match = langPatterns.classes.exec(code)) !== null) {
+        analysis.classes.push(match[1]);
+    }
+
+    // Extract variables (limit to avoid too many)
+    let varCount = 0;
+    while ((match = langPatterns.variables.exec(code)) !== null && varCount < 10) {
+        if (match[1] && !analysis.functions.includes(match[1])) {
+            analysis.variables.push(match[1]);
+            varCount++;
+        }
+    }
+
+    // Extract imports
+    while ((match = langPatterns.imports.exec(code)) !== null) {
+        analysis.imports.push(match[1] || match[2]);
+    }
+
+    // Determine complexity
+    const totalElements = analysis.functions.length + analysis.classes.length;
+    if (totalElements > 10 || analysis.lineCount > 200) {
+        analysis.complexity = 'High';
+    } else if (totalElements > 5 || analysis.lineCount > 100) {
+        analysis.complexity = 'Medium';
+    }
+
+    return analysis;
+}
+
+function generateDocumentation(code, language, analysis) {
+    const timestamp = new Date().toLocaleString();
+    
+    let documentation = `# Code Documentation\n\n`;
+    documentation += `**Generated on:** ${timestamp}\n`;
+    documentation += `**Language:** ${language.charAt(0).toUpperCase() + language.slice(1)}\n`;
+    documentation += `**Complexity:** ${analysis.complexity}\n`;
+    documentation += `**Lines of Code:** ${analysis.lineCount}\n\n`;
+
+    // Overview
+    documentation += `## Overview\n\n`;
+    documentation += `This ${language} code contains:\n`;
+    documentation += `- ${analysis.functions.length} function(s)\n`;
+    documentation += `- ${analysis.classes.length} class(es)\n`;
+    documentation += `- ${analysis.variables.length} variable(s)\n`;
+    documentation += `- ${analysis.imports.length} import(s)\n\n`;
+
+    // Functions
+    if (analysis.functions.length > 0) {
+        documentation += `## Functions\n\n`;
+        analysis.functions.forEach(func => {
+            documentation += `### \`${func}()\`\n`;
+            documentation += `- **Purpose:** Handles ${func.toLowerCase().replace(/([A-Z])/g, ' $1').trim()} functionality\n`;
+            documentation += `- **Parameters:** To be documented based on implementation\n`;
+            documentation += `- **Returns:** To be documented based on implementation\n\n`;
+        });
+    }
+
+    // Classes
+    if (analysis.classes.length > 0) {
+        documentation += `## Classes\n\n`;
+        analysis.classes.forEach(cls => {
+            documentation += `### \`${cls}\`\n`;
+            documentation += `- **Purpose:** Represents ${cls.toLowerCase().replace(/([A-Z])/g, ' $1').trim()} entity\n`;
+            documentation += `- **Properties:** To be documented based on implementation\n`;
+            documentation += `- **Methods:** To be documented based on implementation\n\n`;
+        });
+    }
+
+    // Variables
+    if (analysis.variables.length > 0) {
+        documentation += `## Variables\n\n`;
+        analysis.variables.forEach(variable => {
+            documentation += `- **\`${variable}\`:** ${variable.toLowerCase().replace(/([A-Z])/g, ' $1').trim()} data\n`;
+        });
+        documentation += `\n`;
+    }
+
+    // Imports/Dependencies
+    if (analysis.imports.length > 0) {
+        documentation += `## Dependencies\n\n`;
+        analysis.imports.forEach(imp => {
+            documentation += `- **\`${imp}\`:** External library/module\n`;
+        });
+        documentation += `\n`;
+    }
+
+    // Usage example
+    documentation += `## Usage Example\n\n`;
+    documentation += `\`\`\`${language}\n`;
+    if (analysis.functions.length > 0) {
+        documentation += `// Example usage of ${analysis.functions[0]}\n`;
+        documentation += `${analysis.functions[0]}();\n`;
+    } else {
+        documentation += `// Add usage examples here\n`;
+    }
+    documentation += `\`\`\`\n\n`;
+
+    // Best practices
+    documentation += `## Recommendations\n\n`;
+    documentation += `- Add proper error handling\n`;
+    documentation += `- Include input validation\n`;
+    documentation += `- Add unit tests\n`;
+    documentation += `- Consider performance optimization\n`;
+    documentation += `- Add detailed comments for complex logic\n\n`;
+
+    // Footer
+    documentation += `---\n`;
+    documentation += `*Documentation generated by AI Code Documentation Generator*\n`;
+
+    return documentation;
+}
+
+// Generate documentation
+generateDocs.addEventListener('click', async () => {
+    const code = codeInput.value.trim();
+    const language = languageSelect.value;
+    
+    if (!code) return;
+
+    // Show loading state
+    docsOutput.style.display = 'none';
+    loadingState.style.display = 'flex';
+
+    // Simulate AI processing time
+    await new Promise(resolve => setTimeout(resolve, 2000));
+
+    try {
+        // Analyze code structure
+        const analysis = analyzeCodeStructure(code, language);
+        
+        // Generate documentation
+        const documentation = generateDocumentation(code, language, analysis);
+        
+        // Display results
+        docsOutput.innerHTML = `<pre class="whitespace-pre-wrap text-sm">${documentation}</pre>`;
+        
+        // Enable action buttons
+        copyDocs.disabled = false;
+        downloadDocs.disabled = false;
+        
+    } catch (error) {
+        docsOutput.innerHTML = `
+            <div class="text-red-500 dark:text-red-400">
+                <i data-lucide="alert-circle" class="w-5 h-5 inline mr-2"></i>
+                Error generating documentation: ${error.message}
+            </div>
+        `;
+    } finally {
+        // Hide loading state
+        loadingState.style.display = 'none';
+        docsOutput.style.display = 'block';
+        lucide.createIcons();
+    }
+});
+
+// Copy documentation
+copyDocs.addEventListener('click', async () => {
+    const text = docsOutput.textContent;
+    try {
+        await navigator.clipboard.writeText(text);
+        
+        // Show feedback
+        const originalIcon = copyDocs.querySelector('i');
+        originalIcon.setAttribute('data-lucide', 'check');
+        lucide.createIcons();
+        
+        setTimeout(() => {
+            originalIcon.setAttribute('data-lucide', 'copy');
+            lucide.createIcons();
+        }, 2000);
+    } catch (error) {
+        console.error('Failed to copy:', error);
+    }
+});
+
+// Download documentation
+downloadDocs.addEventListener('click', () => {
+    const text = docsOutput.textContent;
+    const blob = new Blob([text], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `documentation-${Date.now()}.md`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+});
+
+// Sample code examples
+const sampleCodes = {
+    javascript: `function calculateTotal(items) {
+    let total = 0;
+    for (const item of items) {
+        total += item.price * item.quantity;
+    }
+    return total;
+}
+
+class ShoppingCart {
+    constructor() {
+        this.items = [];
+    }
+    
+    addItem(item) {
+        this.items.push(item);
+    }
+    
+    getTotal() {
+        return calculateTotal(this.items);
+    }
+}`,
+    python: `def calculate_total(items):
+    total = 0
+    for item in items:
+        total += item['price'] * item['quantity']
+    return total
+
+class ShoppingCart:
+    def __init__(self):
+        self.items = []
+    
+    def add_item(self, item):
+        self.items.append(item)
+    
+    def get_total(self):
+        return calculate_total(self.items)`,
+    java: `public class ShoppingCart {
+    private List<Item> items;
+    
+    public ShoppingCart() {
+        this.items = new ArrayList<>();
+    }
+    
+    public void addItem(Item item) {
+        items.add(item);
+    }
+    
+    public double calculateTotal() {
+        double total = 0;
+        for (Item item : items) {
+            total += item.getPrice() * item.getQuantity();
+        }
+        return total;
+    }
+}`
+};
+
+// Add sample code button functionality
+document.addEventListener('DOMContentLoaded', () => {
+    // Add a sample code button
+    const inputSection = document.querySelector('#codeInput').parentElement;
+    const sampleButton = document.createElement('button');
+    sampleButton.innerHTML = '<i data-lucide="code" class="w-4 h-4 mr-2"></i>Load Sample';
+    sampleButton.className = 'px-4 py-2 text-sm bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors flex items-center';
+    sampleButton.addEventListener('click', () => {
+        const language = languageSelect.value;
+        codeInput.value = sampleCodes[language] || sampleCodes.javascript;
+        charCount.textContent = codeInput.value.length;
+        generateDocs.disabled = false;
+    });
+    
+    inputSection.querySelector('.flex.justify-between').insertBefore(sampleButton, generateDocs);
+    lucide.createIcons();
+});
+
+// Initialize
+generateDocs.disabled = true;
